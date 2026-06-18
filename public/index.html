@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerConnect DB</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="top-bar glass">
+      <div>
+        <h1>CareerConnect DB</h1>
+        <p>Internship & Placement Management</p>
+      </div>
+      <nav>
+        <button type="button" data-section="register-section">Register</button>
+        <button type="button" data-section="login-section">Login</button>
+        <button type="button" data-section="internships-section">Internships</button>
+        <button type="button" data-section="applications-section">Applications</button>
+        <button type="button" data-section="admin-section">Admin</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero glass">
+        <div class="hero-copy">
+          <span class="eyebrow">Welcome to</span>
+          <h2>CareerConnect DB</h2>
+          <p>
+            Manage internships, student registrations, applications, and approval workflows in one colorful portal.
+          </p>
+          <div class="hero-buttons">
+            <button type="button" data-section="register-section">Start Registration</button>
+            <button type="button" data-section="login-section">Student Login</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card gradient-1">
+            <span>Total Internships</span>
+            <strong id="count-internships">0</strong>
+          </div>
+          <div class="stat-card gradient-2">
+            <span>Total Applications</span>
+            <strong id="count-applications">0</strong>
+          </div>
+          <div class="stat-card gradient-3">
+            <span>Latest Student</span>
+            <strong id="latest-student">N/A</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass section-hidden" id="register-section">
+        <h2>Student Registration</h2>
+        <form id="register-form" class="form-grid">
+          <input type="text" id="register-name" placeholder="Full Name" required />
+          <input type="email" id="register-email" placeholder="Email Address" required />
+          <input type="tel" id="register-phone" placeholder="Phone Number" required />
+          <input type="text" id="register-department" placeholder="Department" required />
+          <input type="text" id="register-year" placeholder="Year of Study" required />
+          <input type="password" id="register-password" placeholder="Password" required minlength="6" />
+          <button type="submit" class="primary-button">Create Account</button>
+        </form>
+      </section>
+
+      <section class="glass section-hidden" id="login-section">
+        <h2>Student Login</h2>
+        <form id="login-form" class="form-grid">
+          <input type="email" id="login-email" placeholder="Email Address" required />
+          <input type="password" id="login-password" placeholder="Password" required />
+          <button type="submit" class="secondary-button">Login</button>
+        </form>
+        <p class="note">Use login to apply for internships and view your applications.</p>
+      </section>
+
+      <section class="glass" id="internships-section">
+        <div class="section-header">
+          <div>
+            <h2>Available Internships</h2>
+            <p>Browse openings and apply once you are logged in.</p>
+          </div>
+          <button id="refresh-internships" class="ghost-button">Refresh</button>
+        </div>
+        <div id="internship-list" class="card-grid"></div>
+      </section>
+
+      <section class="glass" id="applications-section">
+        <div class="section-header">
+          <div>
+            <h2>Application Dashboard</h2>
+            <p>Track the status of all internship applications.</p>
+          </div>
+          <button id="refresh-applications" class="ghost-button">Refresh</button>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Application</th>
+                <th>Student</th>
+                <th>Internship</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="applications-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="glass" id="admin-section">
+        <div class="section-header">
+          <div>
+            <h2>Admin Internship Manager</h2>
+            <p>Add, update, and delete internship listings for the portal.</p>
+          </div>
+          <button id="refresh-admin" class="ghost-button">Refresh</button>
+        </div>
+        <form id="internship-form" class="form-grid admin-form">
+          <input type="text" id="internship-company" placeholder="Company Name" required />
+          <input type="text" id="internship-role" placeholder="Role Title" required />
+          <input type="text" id="internship-location" placeholder="Location" required />
+          <input type="text" id="internship-stipend" placeholder="Stipend" required />
+          <input type="date" id="internship-deadline" required />
+          <textarea id="internship-description" rows="4" placeholder="Description" required></textarea>
+          <button type="submit" class="primary-button">Save Internship</button>
+        </form>
+        <div id="admin-internship-list" class="card-grid admin-cards"></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
